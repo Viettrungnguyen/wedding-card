@@ -118,7 +118,7 @@ function updateUI(progress:number){
   }
   const atEnd=stopIndex===stops.length-1;
   $('#scroll-cue').hidden=atEnd;$('#journey-end-note').hidden=!atEnd;
-  const label=index===6?'TRÂN TRỌNG CẢM ƠN':index===4&&lastGallery<wedding.photos.length-1?'ẢNH TIẾP THEO':'CHẠM ĐỂ TIẾP TỤC';
+  const label=index===6?'TRÂN TRỌNG CẢM ƠN':index===4&&lastGallery<wedding.photos.length-1?'ẢNH TIẾP THEO':'TIẾP TỤC';
   if($('#scroll-label').textContent!==label)$('#scroll-label').textContent=label;
   $('#scroll-cue').setAttribute('aria-label',index===6?'Đã đến cuối thiệp':index===4?'Xem ảnh tiếp theo':'Chuyển cảnh tiếp theo');
   $<HTMLButtonElement>('#previous-scene').disabled=stopIndex===0||moving;

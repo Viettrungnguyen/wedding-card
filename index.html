@@ -43,9 +43,13 @@
     <nav class="chapter-nav" aria-label="Các chương thiệp cưới"></nav>
     <main id="journey"></main>
     <footer class="experience-footer">
-      <span class="footer-place">NINH BÌNH, VIỆT NAM</span><button id="previous-scene" class="scene-back" type="button" aria-label="Quay lại cảnh hoặc ảnh trước" disabled>←</button>
-      <button id="scroll-cue" class="scroll-cue" aria-label="Chuyển cảnh tiếp theo"><span class="mouse-outline"><i></i></span><span id="scroll-label">CHẠM ĐỂ TIẾP TỤC</span><span class="cue-arrow">→</span></button>
-      <span id="journey-end-note" hidden>TRÂN TRỌNG CẢM ƠN</span><span class="chapter-count"><b id="chapter-current">01</b><i></i>07</span>
+      <span class="footer-place">NINH BÌNH, VIỆT NAM</span>
+      <div class="scene-navigation">
+        <button id="previous-scene" class="scene-back" type="button" aria-label="Quay lại cảnh hoặc ảnh trước" disabled><span class="scene-arrow" aria-hidden="true">←</span><span class="scene-back-label" aria-hidden="true">QUAY LẠI</span></button>
+        <button id="scroll-cue" class="scroll-cue" type="button" aria-label="Chuyển cảnh tiếp theo"><span class="mouse-outline"><i></i></span><span id="scroll-label">TIẾP TỤC</span><span class="cue-arrow scene-arrow" aria-hidden="true">→</span></button>
+        <span id="journey-end-note" hidden>TRÂN TRỌNG CẢM ƠN</span>
+      </div>
+      <span class="chapter-count"><b id="chapter-current">01</b><i></i>07</span>
     </footer>
     <div class="progress-line" aria-hidden="true"><i id="journey-progress"></i></div>
     <dialog id="photo-dialog" aria-label="Ảnh cưới"><button class="dialog-close" aria-label="Đóng ảnh">×</button><button id="photo-prev" aria-label="Ảnh trước">←</button><img id="photo-large" alt=""/><button id="photo-next" aria-label="Ảnh tiếp theo">→</button><span id="photo-counter"></span></dialog>

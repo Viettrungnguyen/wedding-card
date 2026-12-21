@@ -87,7 +87,6 @@ body.fallback{background:radial-gradient(ellipse at 20% 15%,#234436,#0c1c28 58%)
 #rsvp-form textarea{display:block;min-height:76px;resize:vertical}
 #rsvp-form :is(input[type=tel],textarea):focus{border-color:var(--gold)}
 #rsvp-form select option{background:#13252a;color:var(--ivory)}
-#rsvp-form input[type=checkbox]{accent-color:var(--gold);width:16px;height:16px;margin:0;flex-shrink:0}
 .rsvp-field{margin-top:15px}
 .rsvp-wish{margin-bottom:17px}
 .gift-button{padding:12px 17px;border:1px solid #d9b87350;background:#d9b87306;transition:background .3s}

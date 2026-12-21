@@ -49,14 +49,15 @@ try {
  await page.locator('#guest-phone').fill('0901234567');
  await page.locator('#guest-side').selectOption('Nhà Gái');
  await page.locator('input[name=attend][value=no]').check();assert.equal(await page.locator('#rsvp-attending').isVisible(),false);
- await page.locator('input[name=attend][value=yes]').check();assert.equal(await page.locator('#guest-event').isChecked(),true);
+ await page.locator('input[name=attend][value=yes]').check();assert.equal(await page.locator('#rsvp-attending').isVisible(),true);
+ assert.equal(await page.getByText('LỄ BẠN SẼ THAM DỰ',{exact:true}).count(),0);
  await page.locator('#guest-plus').tap();assert.equal(await page.locator('#guests').inputValue(),'2');
  await page.locator('#guest-message').fill('Chúc hai bạn hạnh phúc!');
  assert.equal(await page.locator('#chapter-current').textContent(),'07');
  await page.locator('#submit-rsvp').tap();await page.waitForFunction(()=>document.querySelector('#form-status').textContent.includes('Đã nhận lời hồi đáp'));
  assert.deepEqual(submitted,{
   name:'Nguyễn Văn An',attend:'yes',guests:2,phone:'0901234567',side:'Nhà Gái',
-  events:['Lễ Thành Hôn (10h30 ngày 17/01)'],message:'Chúc hai bạn hạnh phúc!',
+  message:'Chúc hai bạn hạnh phúc!',
  });assert.equal(await page.locator('#chapter-current').textContent(),'07');
  await page.setViewportSize({width:360,height:740});await page.waitForTimeout(250);
  await page.locator('[data-copy="0"]').tap();assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),'1027939562');assert.equal(await page.locator('#chapter-current').textContent(),'07');

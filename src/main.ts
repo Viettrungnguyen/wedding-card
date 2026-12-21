@@ -44,10 +44,6 @@ const panels = [
       </div>
       <fieldset><legend>BẠN SẼ ĐẾN CHUNG VUI CHỨ?</legend><div class="attendance-options"><label><input type="radio" name="attend" value="yes" checked> Mình sẽ đến ♡</label><label><input type="radio" name="attend" value="no"> Tiếc là mình vắng mặt</label></div></fieldset>
       <div id="rsvp-attending">
-        <fieldset>
-          <legend>LỄ BẠN SẼ THAM DỰ</legend>
-          <div class="attendance-options"><label><input id="guest-event" type="checkbox" name="events" value="${rsvpOptions.ceremony}" checked required> ${rsvpOptions.ceremony}</label></div>
-        </fieldset>
         <div class="guest-row"><label for="guests">SỐ NGƯỜI THAM DỰ <small>(gồm bạn)</small></label><div class="guest-control"><button type="button" id="guest-minus" aria-label="Giảm số khách">−</button><input type="number" name="guests" id="guests" min="1" max="10" value="1" required><button type="button" id="guest-plus" aria-label="Tăng số khách">+</button></div></div>
       </div>
       <div class="rsvp-field rsvp-wish">
@@ -253,13 +249,11 @@ document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach(button=>butt
   else showToast(`Số tài khoản ${gift.bank}: ${gift.account}`);
 }));
 const guests=$<HTMLInputElement>('#guests');
-const guestEvent=$<HTMLInputElement>('#guest-event');
 $('#guest-minus').addEventListener('click',()=>{if(!guests.disabled)guests.value=String(Math.max(1,Number(guests.value)-1));});
 $('#guest-plus').addEventListener('click',()=>{if(!guests.disabled)guests.value=String(Math.min(10,Number(guests.value)+1));});
 function updateAttendance(){
   const attending=$<HTMLInputElement>('input[name=attend]:checked').value==='yes';
   $('#rsvp-attending').hidden=!attending;
-  guestEvent.disabled=!attending;
   guests.disabled=!attending;
 }
 document.querySelectorAll<HTMLInputElement>('input[name=attend]').forEach(radio=>radio.addEventListener('change',updateAttendance));
@@ -275,7 +269,7 @@ $('#rsvp-form').addEventListener('submit',async e=>{
   const attend=data.get('attend');
   const body=JSON.stringify({
     name, attend, guests: attend==='no'?0:Number(guests.value),
-    phone: data.get('phone'), side: data.get('side'), events: data.getAll('events'), message: data.get('message'),
+    phone: data.get('phone'), side: data.get('side'), message: data.get('message'),
   });
   if(body!==lastPayload){pendingKey=typeof crypto.randomUUID==='function'?crypto.randomUUID():Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');lastPayload=body;}
   const submit=$<HTMLButtonElement>('#submit-rsvp');submit.disabled=true;submit.textContent='ĐANG GỬI LỜI HỒI ĐÁP…';$('#form-status').textContent='';

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="vi" class="tap-mode invitation-locked">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-visual" />
+    <meta name="theme-color" content="#0c1c28" />
+    <meta name="description" content="Thu Lợi &amp; Việt Trung — Trân trọng kính mời bạn đến chung vui lúc 10:30 Chủ nhật, 17.01.2027 tại Ninh Bình." />
+    <meta property="og:title" content="Thu Lợi &amp; Việt Trung · 17.01.2027" />
+    <meta property="og:description" content="Một lời hẹn ước. Một đời bên nhau. Trân trọng kính mời." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="/src/assets/favicon.svg" />
+    <title>Thu Lợi &amp; Việt Trung — Một đời bên nhau</title>
+  </head>
+  <body class="tap-mode invitation-locked">
+    <div id="loading" role="status" aria-label="Đang mở thiệp cưới">
+      <div class="loading-mark">L<span>&amp;</span>T</div>
+      <p>MỘT CÂU CHUYỆN TÌNH YÊU</p>
+      <div class="loading-track"><i id="loading-bar"></i></div>
+      <span id="loading-percent">0%</span>
+    </div>
+    <canvas id="world" aria-hidden="true"></canvas>
+    <div class="atmosphere" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="invitation-border" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <header class="site-header">
+      <a class="monogram" href="#loi-moi" aria-label="Về đầu thiệp">L<span>&amp;</span>T<i>THE WEDDING</i></a>
+      <div class="header-center">THU LỢI <span>&amp;</span> VIỆT TRUNG</div>
+      <div class="header-actions">
+        <button class="icon-button" id="sound-toggle" aria-label="Bật nhạc nền" aria-pressed="false" title="Nhạc nền">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path class="sound-waves" d="M16 8c2 2 2 6 0 8m3-11c4 4 4 10 0 14"/><path class="sound-off" d="m17 10 4 4m0-4-4 4"/></svg>
+        </button>
+        <button class="icon-button" id="settings-toggle" aria-label="Cài đặt trải nghiệm" aria-expanded="false" title="Cài đặt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5" fill="#0c1c28"/><circle cx="15" cy="17" r="2.5" fill="#0c1c28"/></svg></button>
+        <a href="#hoi-dap" class="header-rsvp" data-go="6">XÁC NHẬN <span>↗</span></a>
+      </div>
+    </header>
+    <aside id="settings" hidden>
+      <p>Trải nghiệm của bạn</p>
+      <label for="quality">Chất lượng hình ảnh</label>
+      <select id="quality"><option value="high">Cao · sắc nét (mặc định)</option><option value="low">Nhẹ · tiết kiệm pin</option><option value="auto">Tự động theo thiết bị</option><option value="2d">Thiệp 2D · ít chuyển động</option></select>
+      <button id="motion-enable" class="text-button">Bật nghiêng theo điện thoại ↗</button>
+      <small id="quality-note">Chạm vào màn hình hoặc mũi tên để chuyển cảnh.</small>
+    </aside>
+    <nav class="chapter-nav" aria-label="Các chương thiệp cưới"></nav>
+    <main id="journey"></main>
+    <footer class="experience-footer">
+      <span class="footer-place">NINH BÌNH, VIỆT NAM</span><button id="previous-scene" class="scene-back" type="button" aria-label="Quay lại cảnh hoặc ảnh trước" disabled>←</button>
+      <button id="scroll-cue" class="scroll-cue" aria-label="Chuyển cảnh tiếp theo"><span class="mouse-outline"><i></i></span><span id="scroll-label">CHẠM ĐỂ TIẾP TỤC</span><span class="cue-arrow">→</span></button>
+      <span id="journey-end-note" hidden>TRÂN TRỌNG CẢM ƠN</span><span class="chapter-count"><b id="chapter-current">01</b><i></i>07</span>
+    </footer>
+    <div class="progress-line" aria-hidden="true"><i id="journey-progress"></i></div>
+    <dialog id="photo-dialog" aria-label="Ảnh cưới"><button class="dialog-close" aria-label="Đóng ảnh">×</button><button id="photo-prev" aria-label="Ảnh trước">←</button><img id="photo-large" alt=""/><button id="photo-next" aria-label="Ảnh tiếp theo">→</button><span id="photo-counter"></span></dialog>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <noscript><style>html.tap-mode,body.tap-mode{position:static!important;overflow:auto!important;height:auto!important}#loading{display:none}#journey{display:none}</style>
+      <div class="noscript">
+        <h1>Thu Lợi &amp; Việt Trung</h1>
+        <p>Chủ nhật, 17.01.2027 · Tức ngày 10 tháng Chạp năm Bính Ngọ</p>
+        <h2>Nhà trai · Lễ thành hôn lúc 10:30</h2>
+        <p>Chùa Hòa Ngãi, Liêm Hà, Ninh Bình</p>
+        <h2>Nhà gái · Đình Triệu Xá</h2>
+        <p>Phủ Lý, Ninh Bình. Giờ đón khách sẽ được cập nhật.</p>
+        <p>Vui lòng bật JavaScript để xem ảnh và gửi xác nhận tham dự.</p>
+      </div>
+    </noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

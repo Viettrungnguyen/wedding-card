@@ -32,7 +32,7 @@ Build kiểm tra TypeScript và giới hạn tổng tài nguyên dưới 3 MB. M
 
 ## RSVP dùng chung Google Sheets
 
-Form gửi tên, số điện thoại tùy chọn, bên khách mời, lựa chọn tham dự và số khách tới `POST /api/rsvp`. Worker ghi vào cùng tab `RSVP` của `wedding` qua Apps Script. Form để trống cột **Sự kiện**. Khi khách báo vắng, số khách là 0. Với nhóm từ 4 người trở lên, cột **Số khách** ghi `4+` và cột **Lời chúc** ghi thêm số khách chính xác.
+Form gửi tên, số điện thoại bắt buộc, bên khách mời, lựa chọn tham dự và số khách tới `POST /api/rsvp`. Worker ghi vào cùng tab `RSVP` của `wedding` qua Apps Script. Form để trống cột **Sự kiện**. Khi khách báo vắng, số khách là 0. Với nhóm từ 4 người trở lên, cột **Số khách** ghi `4+` và cột **Lời chúc** ghi thêm số khách chính xác.
 
 Form chỉ báo thành công khi Apps Script xác nhận đã ghi. Gửi lại cùng mã dùng chung một dòng. Worker giới hạn số lần gửi theo IP.
 

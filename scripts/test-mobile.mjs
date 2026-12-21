@@ -46,8 +46,11 @@ try {
  const input=await page.locator('#guest-name').evaluate(el=>({value:el.value,focused:document.activeElement===el,inert:el.closest('.chapter').inert,top:el.getBoundingClientRect().top,bottom:el.getBoundingClientRect().bottom,fontSize:parseFloat(getComputedStyle(el).fontSize),height:innerHeight}));
  assert.equal(input.value,'Nguyen Van An');assert.equal(input.focused,true);assert.equal(input.inert,false);assert.ok(input.top>=0&&input.bottom<=input.height);assert.ok(input.fontSize>=16);
  await page.locator('#guest-name').fill('Nguyễn Văn An');
- await page.locator('#guest-phone').fill('0901234567');
  await page.locator('#guest-side').selectOption('Nhà Gái');
+ const phone=page.locator('#guest-phone');
+ assert.equal(await phone.evaluate(el=>el.validity.valueMissing),true);
+ await phone.fill('0901234567');
+ assert.equal(await phone.evaluate(el=>el.validity.valid),true);
  await page.locator('input[name=attend][value=no]').check();assert.equal(await page.locator('#rsvp-attending').isVisible(),false);
  await page.locator('input[name=attend][value=yes]').check();assert.equal(await page.locator('#rsvp-attending').isVisible(),true);
  assert.equal(await page.getByText('LỄ BẠN SẼ THAM DỰ',{exact:true}).count(),0);

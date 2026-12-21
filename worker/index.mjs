@@ -12,17 +12,15 @@ export function validateRSVP(body) {
   if (!Number.isInteger(body.guests)) return null;
   if (body.attend === 'yes' && (body.guests < 1 || body.guests > 10)) return null;
   if (body.attend === 'no' && body.guests !== 0) return null;
-  const { phone = '', side, events, message = '' } = body;
-  if (typeof phone !== 'string' || phone.length > 30 || /[\u0000-\u001f\u007f]/u.test(phone)) return null;
+  const { phone, side, events, message = '' } = body;
+  if (typeof phone !== 'string' || !phone.trim() || phone.length > 30 || /[\u0000-\u001f\u007f]/u.test(phone)) return null;
   if (typeof message !== 'string' || message.length > 1000 ||
       /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/u.test(message)) return null;
   if (side !== undefined && !rsvpOptions.sides.includes(side)) return null;
   if (events !== undefined && (!Array.isArray(events) || events.length > 1 ||
       events.some(event => event !== rsvpOptions.ceremony) || (body.attend === 'yes' && !events.length))) return null;
 
-  // Omit empty additions so retries from the original form retain their stored hash.
-  const data = { name, attend: body.attend, guests: body.guests };
-  if (phone.trim()) data.phone = phone.trim();
+  const data = { name, attend: body.attend, guests: body.guests, phone: phone.trim() };
   if (side) data.side = side;
   if (body.attend === 'yes' && events?.length) data.events = events;
   if (message.trim()) data.message = message.trim();

@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import { handleRSVP, RsvpSubmission, validateRSVP } from '../worker/index.mjs';
 
 const url = 'https://wedding.example/api/rsvp';
-const valid = { name: '  Nguyễn Văn An  ', attend: 'yes', guests: 2 };
+const valid = { name: '  Nguyễn Văn An  ', attend: 'yes', guests: 2, phone: ' 0901234567 ' };
 const ceremony = 'Lễ Thành Hôn (10h30 ngày 17/01)';
-const full = { ...valid, phone: ' 0901234567 ', side: 'Nhà Gái', events: [ceremony], message: ' Chúc hai bạn hạnh phúc! ' };
+const full = { ...valid, side: 'Nhà Gái', events: [ceremony], message: ' Chúc hai bạn hạnh phúc! ' };
 const request = (body = valid, headers = {}) => new Request(url, {
   method: 'POST',
   headers: { 'content-type': 'application/json', origin: new URL(url).origin, ...headers },
@@ -45,11 +45,12 @@ function fixture(t, reply) {
 }
 
 test('trims valid names and rejects unsupported attendance or guest counts', () => {
-  assert.deepEqual(validateRSVP(valid), { name: 'Nguyễn Văn An', attend: 'yes', guests: 2 });
-  assert.ok(validateRSVP({ name: 'Nguyễn Văn An', attend: 'no', guests: 0 }));
+  assert.deepEqual(validateRSVP(valid), { name: 'Nguyễn Văn An', attend: 'yes', guests: 2, phone: '0901234567' });
+  assert.ok(validateRSVP({ ...valid, attend: 'no', guests: 0 }));
   for (const body of [null, [], { ...valid, name: ' ' }, { ...valid, name: 'An\nNguyễn' }, { ...valid, name: 'a'.repeat(101) },
     { ...valid, attend: 'no' }, { ...valid, attend: 'maybe' }, { ...valid, guests: '2' },
     { ...valid, guests: 0 }, { ...valid, guests: 11 }, { ...valid, guests: 1.5 },
+    { ...full, phone: undefined }, { ...full, phone: '' }, { ...full, phone: '   ' },
     { ...full, phone: 901234567 }, { ...full, phone: '090\t123' }, { ...full, phone: '0'.repeat(31) },
     { ...full, side: '' }, { ...full, side: 'Khác' }, { ...full, events: [] },
     { ...full, events: [ceremony, ceremony] }, { ...full, events: ['Lễ khác'] },
@@ -110,6 +111,7 @@ test('stops malformed and limited requests before contacting the Sheet', async t
   assert.equal((await handleRSVP(request(valid, { 'content-type': 'text/plain' }), env)).status, 415);
   const malformed = new Request(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{bad' });
   assert.equal((await handleRSVP(malformed, env)).status, 400);
+  assert.equal((await handleRSVP(request({ ...valid, phone: undefined }), env)).status, 400);
   assert.equal((await handleRSVP(request({ ...valid, name: 'x'.repeat(13000) }), env)).status, 413);
   assert.equal((await handleRSVP(request(), {})).status, 503);
   const limited = await handleRSVP(request(), { ...env, RSVP_RATE_LIMITER: { limit: async () => ({ success: false }) } });

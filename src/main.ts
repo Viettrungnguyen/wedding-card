@@ -32,8 +32,8 @@ const panels = [
       <label for="guest-name">TÊN CỦA BẠN</label>
       <input id="guest-name" name="name" type="text" placeholder="Bạn thương mến ơi…" autocomplete="name" minlength="2" maxlength="100" required>
       <div class="rsvp-field">
-        <label for="guest-phone">SỐ ĐIỆN THOẠI <small>(không bắt buộc)</small></label>
-        <input id="guest-phone" name="phone" type="tel" autocomplete="tel" maxlength="30">
+        <label for="guest-phone">SỐ ĐIỆN THOẠI <small>(bắt buộc)</small></label>
+        <input id="guest-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" required>
       </div>
       <div class="rsvp-field">
         <label for="guest-side">BẠN LÀ KHÁCH MỜI CỦA</label>
@@ -262,10 +262,12 @@ $('#rsvp-form').addEventListener('submit',async e=>{
   const data=new FormData(form);
   const name=String(data.get('name')||'').trim();
   if(name.length<2){$('#form-status').textContent='Bạn nhập tên có ít nhất 2 ký tự nhé.';return;}
+  const phone=String(data.get('phone')||'').trim();
+  if(!phone){$('#form-status').textContent='Bạn nhập số điện thoại nhé.';$('#guest-phone').focus();return;}
   const attend=data.get('attend');
   const body=JSON.stringify({
     name, attend, guests: attend==='no'?0:Number(guests.value),
-    phone: data.get('phone'), side: data.get('side'),
+    phone, side: data.get('side'),
   });
   if(body!==lastPayload){pendingKey=typeof crypto.randomUUID==='function'?crypto.randomUUID():Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');lastPayload=body;}
   const submit=$<HTMLButtonElement>('#submit-rsvp');submit.disabled=true;submit.textContent='ĐANG GỬI LỜI HỒI ĐÁP…';$('#form-status').textContent='';

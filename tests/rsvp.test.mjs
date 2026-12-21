@@ -60,16 +60,16 @@ test('trims valid names and rejects unsupported attendance or guest counts', () 
 
 test('writes both attendance choices in the shared nine-column Sheet format', async t => {
   const { env, posts } = fixture(t);
-  const form = { ...full, events: undefined };
+  const form = { ...full, events: undefined, message: undefined };
   assert.equal((await handleRSVP(request(form), env)).status, 201);
-  assert.equal((await handleRSVP(request({ ...full, attend: 'no', guests: 0 }), env)).status, 201);
+  assert.equal((await handleRSVP(request({ ...form, attend: 'no', guests: 0 }), env)).status, 201);
   const { url: endpoint, body: { secret, row } } = posts[0];
   assert.equal(endpoint, env.GOOGLE_SHEETS_WEBHOOK_URL);
   assert.equal(secret, env.GOOGLE_SHEETS_WEBHOOK_SECRET);
   assert.match(row[0], /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/);
   assert.match(row[1], /^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/);
-  assert.deepEqual(row.slice(2), ['Nguyễn Văn An', '0901234567', 'Nhà Gái', 'Có', 2, '', 'Chúc hai bạn hạnh phúc!']);
-  assert.deepEqual(posts[1].body.row.slice(2), ['Nguyễn Văn An', '0901234567', 'Nhà Gái', 'Không', 0, '', 'Chúc hai bạn hạnh phúc!']);
+  assert.deepEqual(row.slice(2), ['Nguyễn Văn An', '0901234567', 'Nhà Gái', 'Có', 2, '', '']);
+  assert.deepEqual(posts[1].body.row.slice(2), ['Nguyễn Văn An', '0901234567', 'Nhà Gái', 'Không', 0, '', '']);
 });
 
 test('keeps the exact guest count in the notes for the shared 4+ category', async t => {

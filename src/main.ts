@@ -46,10 +46,6 @@ const panels = [
       <div id="rsvp-attending">
         <div class="guest-row"><label for="guests">SỐ NGƯỜI THAM DỰ <small>(gồm bạn)</small></label><div class="guest-control"><button type="button" id="guest-minus" aria-label="Giảm số khách">−</button><input type="number" name="guests" id="guests" min="1" max="10" value="1" required><button type="button" id="guest-plus" aria-label="Tăng số khách">+</button></div></div>
       </div>
-      <div class="rsvp-field rsvp-wish">
-        <label for="guest-message">LỜI CHÚC <small>(không bắt buộc)</small></label>
-        <textarea id="guest-message" name="message" rows="3" maxlength="1000"></textarea>
-      </div>
       <button type="submit" class="primary-button" id="submit-rsvp">GỬI LỜI HỒI ĐÁP <span>↗</span></button><p class="form-status" id="form-status" role="status" aria-live="polite"></p></form><section class="wedding-gifts" aria-labelledby="gift-title">${ornament}<div class="gift-heading"><span class="eyebrow">GỬI MỘT CHÚT YÊU THƯƠNG</span><h3 id="gift-title">Hộp quà <em>mừng cưới</em></h3><p>Sự hiện diện của bạn đã là món quà quý nhất.<br>Chúng mình trân trọng từng lời chúc, từng yêu thương.</p></div><div id="gift-accounts" class="gift-accounts"></div></section><p class="final-signature">Thương mến, ${couple}</p><div class="closing-heart" aria-hidden="true">♡</div><button type="button" class="back-to-start" data-go="0">← VỀ ĐẦU THIỆP</button></div></div>`,
 ];
 $('#journey').innerHTML = panels.map((p,i) => `<section class="chapter ${['scene-intro','scene-garden','scene-arch','scene-story','scene-gallery','scene-events','scene-finale'][i]}" id="${ids[i]}" aria-label="${chapters[i]}">${p}</section>`).join('');
@@ -138,7 +134,7 @@ function setupJourney(){
 }
 function textField():HTMLElement|null{
   const active=document.activeElement;
-  return active instanceof HTMLElement&&active.closest('#rsvp-form')&&active.matches('input[type=text],input[type=tel],input[type=number],textarea')?active:null;
+  return active instanceof HTMLElement&&active.closest('#rsvp-form')&&active.matches('input[type=text],input[type=tel],input[type=number]')?active:null;
 }
 function transitionTo(next:number,opening=false){
   if(!invitationOpened||moving||next<0||next>=stops.length||next===stopIndex)return;
@@ -269,7 +265,7 @@ $('#rsvp-form').addEventListener('submit',async e=>{
   const attend=data.get('attend');
   const body=JSON.stringify({
     name, attend, guests: attend==='no'?0:Number(guests.value),
-    phone: data.get('phone'), side: data.get('side'), message: data.get('message'),
+    phone: data.get('phone'), side: data.get('side'),
   });
   if(body!==lastPayload){pendingKey=typeof crypto.randomUUID==='function'?crypto.randomUUID():Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');lastPayload=body;}
   const submit=$<HTMLButtonElement>('#submit-rsvp');submit.disabled=true;submit.textContent='ĐANG GỬI LỜI HỒI ĐÁP…';$('#form-status').textContent='';

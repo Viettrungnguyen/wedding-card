@@ -74,8 +74,8 @@ body.fallback{background:radial-gradient(ellipse at 20% 15%,#234436,#0c1c28 58%)
 .event .eyebrow{color:#e4c994}
 .primary-button{background:linear-gradient(110deg,#bb9455,#e4c78d 48%,#ccb074);border-color:#ebd49e;box-shadow:0 7px 30px #d9b87312,inset 0 0 0 3px #f7e2b130;transition:box-shadow .4s,filter .4s}
 .primary-button:hover{background:linear-gradient(110deg,#d5b376,#f2dbad 48%,#dbbf86);box-shadow:0 8px 38px #d9b87326}
-#rsvp-form :is(input[type=text],input[type=tel],select,textarea){background:linear-gradient(110deg,#0a1a22b0,#1b34354d);border-color:#d9b87365}
-#rsvp-form :is(input[type=tel],textarea){
+#rsvp-form :is(input[type=text],input[type=tel],select){background:linear-gradient(110deg,#0a1a22b0,#1b34354d);border-color:#d9b87365}
+#rsvp-form input[type=tel]{
   width:100%;
   border:1px solid #d9b87365;
   color:var(--ivory);
@@ -84,11 +84,9 @@ body.fallback{background:radial-gradient(ellipse at 20% 15%,#234436,#0c1c28 58%)
   font-size:12px;
 }
 #rsvp-form input[type=tel]{height:46px}
-#rsvp-form textarea{display:block;min-height:76px;resize:vertical}
-#rsvp-form :is(input[type=tel],textarea):focus{border-color:var(--gold)}
+#rsvp-form input[type=tel]:focus{border-color:var(--gold)}
 #rsvp-form select option{background:#13252a;color:var(--ivory)}
 .rsvp-field{margin-top:15px}
-.rsvp-wish{margin-bottom:17px}
 .gift-button{padding:12px 17px;border:1px solid #d9b87350;background:#d9b87306;transition:background .3s}
 .gift-button:hover{background:#d9b87315}
 .final-signature{font-size:28px;color:#e7d4b5}
@@ -200,10 +198,9 @@ h1,h2,h3,.serif,.hero-names,.garden-names,.chapter-title,.big-date,.gallery-head
 .scene-panel{height:var(--scene-height,100svh);will-change:auto}
 .chapter:last-child,.scene-finale .scene-panel,.fallback .chapter,.fallback .scene-panel{min-height:var(--scene-height,100svh)}
 .scene-finale .scene-panel,.fallback .scene-panel{height:auto}
-#rsvp-form :is(input,select,textarea){scroll-margin-top:110px;scroll-margin-bottom:28px}
+#rsvp-form :is(input,select){scroll-margin-top:110px;scroll-margin-bottom:28px}
 @media(pointer:coarse){
-  #rsvp-form :is(input[type=tel],select,textarea){font-size:16px}
-  #rsvp-form :is(input[type=tel],select){min-height:48px}
+  #rsvp-form :is(input[type=tel],select){font-size:16px;min-height:48px}
 }
 .keyboard-open .scene-finale .scene-panel{transform:none!important;filter:none!important;opacity:1!important;visibility:visible!important}
 @media(pointer:coarse){.scene-panel{filter:none!important}.grain{display:none}#guest-name,#guests,#quality{font-size:16px}#guest-name{min-height:48px}}

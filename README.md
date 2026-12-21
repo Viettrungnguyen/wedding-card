@@ -32,11 +32,19 @@ Build kiểm tra TypeScript và giới hạn tổng tài nguyên dưới 3 MB. M
 
 ## RSVP dùng chung Google Sheets
 
-Form gửi tên, số điện thoại bắt buộc, bên khách mời, lựa chọn tham dự và số khách tới `POST /api/rsvp`. Worker ghi vào cùng tab `RSVP` của `wedding` qua Apps Script. Form để trống cột **Sự kiện**. Khi khách báo vắng, số khách là 0. Với nhóm từ 4 người trở lên, cột **Số khách** ghi `4+` và cột **Lời chúc** ghi thêm số khách chính xác.
+Form gửi tên, số điện thoại bắt buộc, bên khách mời, lựa chọn tham dự và số khách tới `POST /api/rsvp`. API ghi vào cùng tab `RSVP` của `wedding` qua Apps Script. Form để trống cột **Sự kiện**. Khi khách báo vắng, số khách là 0. Với nhóm từ 4 người trở lên, cột **Số khách** ghi `4+` và cột **Lời chúc** ghi thêm số khách chính xác.
 
-Form chỉ báo thành công khi Apps Script xác nhận đã ghi. Gửi lại cùng mã dùng chung một dòng. Worker giới hạn số lần gửi theo IP.
+Form chỉ báo thành công khi Apps Script xác nhận đã ghi. Gửi lại cùng mã dùng chung một dòng. API giới hạn số lần gửi theo IP.
 
-Trong `.env` local, dùng cùng hai biến `GOOGLE_SHEETS_WEBHOOK_URL` và `GOOGLE_SHEETS_WEBHOOK_SECRET` như `wedding`. Worker đọc chúng ở phía server.
+Trong `.env` local, dùng cùng hai biến `GOOGLE_SHEETS_WEBHOOK_URL` và `GOOGLE_SHEETS_WEBHOOK_SECRET` như `wedding`. API đọc chúng ở phía server.
+
+## Triển khai Vercel
+
+Import repository `Viettrungnguyen/wedding-card` từ GitHub vào Vercel. Chọn thư mục gốc của repository và nhánh `main`. `vercel.json` đặt preset **Vite**, lệnh build `npm run build` và thư mục đầu ra `dist`. Dùng Node.js 24 trở lên.
+
+Trong **Environment Variables**, thêm `GOOGLE_SHEETS_WEBHOOK_URL` và `GOOGLE_SHEETS_WEBHOOK_SECRET` cho môi trường **Production**, với cùng giá trị đang dùng ở dự án `wedding`. Hai biến này được đọc ở API phía server. Nếu thêm biến sau khi deploy, tạo lại deployment để áp dụng.
+
+Mở địa chỉ `.vercel.app` mà Vercel cấp và gửi một xác nhận thử. API trên Vercel xác nhận đã lưu qua Apps Script, sau đó dữ liệu xuất hiện trong tab `RSVP` dùng chung. Apps Script dùng mã phản hồi để xử lý lần gửi lại. Giới hạn gửi trên Vercel áp dụng riêng cho từng tiến trình chạy hàm.
 
 ## Triển khai Cloudflare
 

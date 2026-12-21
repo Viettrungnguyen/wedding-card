@@ -1,4 +1,4 @@
-import { createSheetsWriter } from './sheets.mjs';
+import { createSheetsWriter, formatRsvpForSheet } from '../lib/rsvp-sheets.mjs';
 const json = (status, body) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' } });
 
 // Keep the class and v1 migration from the existing happywedding-party Worker.
@@ -20,16 +20,7 @@ export class RsvpSubmission {
       if (previous) return previous.hash === hash ? json(200, { ok: true, id: requestId, duplicate: true })
         : json(409, { error: 'Nội dung phản hồi đã thay đổi. Bạn tải lại thiệp nhé.' });
       try {
-        const guestNote = data.guests >= 4 ? `Thiệp 3D · Số khách đã chọn: ${data.guests}` : '';
-        await this.writeRsvp({
-          name: data.name,
-          phone: data.phone ?? '',
-          side: data.side ?? '',
-          attendance: data.attend === 'yes' ? 'Có' : 'Không',
-          guests: data.guests >= 4 ? '4+' : data.guests,
-          events: data.events ?? [],
-          message: [data.message, guestNote].filter(Boolean).join('\n'),
-        }, requestId);
+        await this.writeRsvp(formatRsvpForSheet(data), requestId);
         await this.ctx.storage.put('sent', { hash });
         await this.ctx.storage.setAlarm(Date.now() + 24 * 60 * 60 * 1000);
         return json(201, { ok: true, id: requestId });

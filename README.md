@@ -64,7 +64,7 @@ npm run deploy
 
 Mobile dùng một vòng cập nhật GSAP cho chuyển cảnh và render; các quầng sáng procedural thay thế chuỗi bloom nhiều bước trên điện thoại, giữ độ phân giải và khử răng cưa ở chất lượng Cao. Đèn lồng chuyển động bằng shader thay vì cập nhật ma trận từng hạt trên CPU. Chiều cao hành trình được giữ ổn định khi bàn phím mở, ô nhập dùng chữ 16px để tránh Safari tự zoom và luôn được giữ trong vùng nhìn.
 
-Chính lễ của Thu Lợi và Việt Trung diễn ra lúc 10:30 Chủ nhật, 17.01.2027, tức 10 tháng Chạp năm Bính Ngọ, tại Chùa Hòa Ngãi, Liêm Hà, Ninh Bình. Nhà gái tại Đình Triệu Xá, Phủ Lý, Ninh Bình và đang chờ cập nhật giờ đón khách.
+Chính lễ của Thu Lợi và Việt Trung diễn ra lúc 09:00 Chủ nhật, 17.01.2027, tức 10 tháng Chạp năm Bính Ngọ, tại tư gia nhà trai ở Xóm Chùa, Hòa Ngãi, Liêm Hà, Ninh Bình. Tư gia nhà gái ở Thôn Triệu Xá, TDP 8 Liêm Tuyền, Ninh Bình. Giờ đón khách nhà gái sẽ được cập nhật.
 
 Màn đầu chờ khách chạm nút hoặc phong bì; chính cử chỉ đó bật nhạc và bắt đầu hành trình. Ảnh, font, QR và nhạc được Vite đặt tên theo hash nội dung trong `dist/assets`, cache CDN/trình duyệt một năm với `immutable`. HTML dùng `no-cache` để nhận bản mới; API RSVP luôn `no-store`. Không dùng service worker để tránh giữ nhầm phiên bản cũ.
 

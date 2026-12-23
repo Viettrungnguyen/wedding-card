@@ -8,7 +8,9 @@ import weddingDayPhoto from './assets/images/wedding-day.webp?url';
 import groomQR from './assets/images/QR_Trung.jpg?url';
 import brideQR from './assets/images/QR_loi.jpg?url';
 
-const ceremonyTime = '10:30';
+const ceremonyTime = '09:00';
+const groomAddress = 'Xóm Chùa, Hòa Ngãi, Liêm Hà, Ninh Bình';
+const brideAddress = 'Thôn Triệu Xá, TDP 8 Liêm Tuyền, Ninh Bình';
 
 export const wedding = {
   bride: 'Thu Lợi',
@@ -26,14 +28,14 @@ export const wedding = {
   },
   events: [
     {
-      title: 'Lễ thành hôn', host: 'Nhà trai', time: ceremonyTime,
-      address: 'Chùa Hòa Ngãi, Liêm Hà, Ninh Bình',
-      map: 'https://www.google.com/maps/search/?api=1&query=FWXG%2BMVV%2C%20H%C3%B2a%20Ng%C3%A3i%2C%20Li%C3%AAm%20H%C3%A0%2C%20Ninh%20B%C3%ACnh%2C%20Vietnam',
+      title: 'Lễ thành hôn', host: 'Tư gia nhà trai', time: ceremonyTime,
+      address: groomAddress,
+      map: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(groomAddress + ', Vietnam')}`,
     },
     {
-      title: 'Đón khách nhà gái', host: 'Nhà gái', time: 'Giờ đón khách sẽ được cập nhật',
-      address: 'Đình Triệu Xá, Phủ Lý, Ninh Bình',
-      map: 'https://www.google.com/maps/search/?api=1&query=%C4%90%C3%ACnh%20Tri%E1%BB%87u%20X%C3%A1%2C%20Ph%E1%BB%A7%20L%C3%BD%2C%20Ninh%20B%C3%ACnh%2C%20Vietnam',
+      title: 'Đón khách nhà gái', host: 'Tư gia nhà gái', time: 'Giờ đón khách sẽ được cập nhật',
+      address: brideAddress,
+      map: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(brideAddress + ', Vietnam')}`,
     },
   ],
   // Nội dung kể chuyện mang tính sáng tác; thêm mốc thật ở đây nếu muốn.

@@ -4,7 +4,7 @@ import { handleRSVP, RsvpSubmission, validateRSVP } from '../worker/index.mjs';
 
 const url = 'https://wedding.example/api/rsvp';
 const valid = { name: '  Nguyễn Văn An  ', attend: 'yes', guests: 2, phone: ' 0901234567 ' };
-const ceremony = 'Lễ Thành Hôn (10h30 ngày 17/01)';
+const ceremony = 'Lễ Thành Hôn (09:00 ngày 17/01)';
 const full = { ...valid, side: 'Nhà Gái', events: [ceremony], message: ' Chúc hai bạn hạnh phúc! ' };
 const request = (body = valid, headers = {}) => new Request(url, {
   method: 'POST',
@@ -47,6 +47,7 @@ function fixture(t, reply) {
 test('trims valid names and rejects unsupported attendance or guest counts', () => {
   assert.deepEqual(validateRSVP(valid), { name: 'Nguyễn Văn An', attend: 'yes', guests: 2, phone: '0901234567' });
   assert.ok(validateRSVP({ ...valid, attend: 'no', guests: 0 }));
+  assert.ok(validateRSVP({ ...full, events: ['Lễ Thành Hôn (10h30 ngày 17/01)'] }));
   for (const body of [null, [], { ...valid, name: ' ' }, { ...valid, name: 'An\nNguyễn' }, { ...valid, name: 'a'.repeat(101) },
     { ...valid, attend: 'no' }, { ...valid, attend: 'maybe' }, { ...valid, guests: '2' },
     { ...valid, guests: 0 }, { ...valid, guests: 11 }, { ...valid, guests: 1.5 },
